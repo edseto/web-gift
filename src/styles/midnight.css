@@ -1,0 +1,228 @@
+.midnight {
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--text);
+  background: #05060f;
+  border: 0;
+  touch-action: none;
+  user-select: none;
+  transition: opacity .9s;
+
+  &[open] {
+    animation: appear 2.8s ease-in-out;
+  }
+
+  &.is-leaving {
+    opacity: 0;
+  }
+
+  .scene {
+    z-index: 0;
+  }
+
+  .scene__stars {
+    bottom: 20%;
+  }
+
+  .scene__couple {
+    width: min(88vw, 42svh, 620px);
+    transition: opacity 1.8s;
+  }
+
+  .scene__fireworks {
+    transition: opacity 2.2s;
+  }
+
+  .midnight__night {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#060818, #10133c 55%, #2b2566);
+    opacity: .45;
+    transition: opacity 2.4s;
+  }
+
+  .midnight__flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle 80vmax at var(--x, 50%) var(--y, 25%), rgb(255 170 205 / .75), rgb(170 120 255 / .25) 45%, transparent 75%);
+    mix-blend-mode: screen;
+    opacity: 0;
+  }
+
+  .midnight__year {
+    position: absolute;
+    top: 25%;
+    left: 0;
+    width: 100%;
+    color: #ffe3ee;
+    font-size: clamp(5.5rem, 29vw, 15rem);
+    line-height: 1;
+    text-align: center;
+    text-shadow: 0 0 24px rgb(255 111 165 / .8), 0 0 90px rgb(255 111 165 / .6);
+    pointer-events: none;
+    transition: opacity 1.4s;
+    animation: year 3s 4s var(--ease) both;
+  }
+
+  .midnight__hint {
+    position: absolute;
+    right: 0;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    left: 24px;
+    color: var(--soft);
+    pointer-events: none;
+    transition: opacity .8s;
+    animation: appear 1.2s 6.5s both;
+  }
+
+  .midnight__stage {
+    --lamp: 64svh;
+    position: absolute;
+    inset: 0 0 calc(var(--ledge) - 4px);
+    opacity: 0;
+    transition: opacity 2.2s 1.2s;
+  }
+
+  .midnight__lamp {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - var(--lamp) * .118);
+    width: auto;
+    max-width: none;
+    height: var(--lamp);
+  }
+
+  .midnight__beam {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: min(150vw, 64svh);
+    height: calc(var(--lamp) * .868);
+    filter: blur(9px);
+    translate: -50% 0;
+    opacity: 0;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgb(255 226 178 / .7), rgb(190 176 255 / .34) 38%, rgb(150 130 255 / .12) 80%, transparent);
+      clip-path: polygon(44% 0, 56% 0, 88% 100%, 12% 100%);
+    }
+  }
+
+  .midnight__bouquet {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: min(74vw, 33svh, 400px);
+    translate: -50% 0;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .midnight__shadow {
+    filter: brightness(.3) saturate(1.3) hue-rotate(-50deg);
+  }
+
+  .midnight__lit {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .midnight__phrase {
+    position: absolute;
+    top: calc(86px + env(safe-area-inset-top));
+    left: 50%;
+    width: min(88vw, 34rem);
+    color: #fff1f6;
+    font-size: clamp(1.9rem, min(8.4vw, 5svh), 3.4rem);
+    line-height: 1.18;
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 0 20px rgb(170 160 255 / .7), 0 2px 14px #070818;
+    translate: -50% 0;
+  }
+
+  .midnight__next {
+    position: absolute;
+    right: 18px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    min-height: 46px;
+    padding: 0 18px;
+    color: var(--text);
+    background: rgb(28 25 66 / .6);
+    border: 1px solid var(--glass-line);
+    border-radius: 99px;
+  }
+
+  &[data-scene='bouquet'] {
+    .scene__couple, .scene__fireworks, .midnight__year, .midnight__hint {
+      opacity: 0;
+    }
+
+    .midnight__year, .midnight__hint {
+      animation: none;
+    }
+
+    .midnight__night {
+      opacity: .82;
+    }
+
+    .midnight__stage, .midnight__beam, .midnight__lit {
+      opacity: 1;
+    }
+
+    .midnight__beam {
+      transition: opacity 1.6s 3.4s;
+    }
+
+    .midnight__lit {
+      transition: opacity 2.8s 3.7s;
+    }
+  }
+
+  &[data-scene='fireworks'] .petals {
+    display: none;
+  }
+}
+
+.is-cinema .header .header__brand {
+  visibility: hidden;
+}
+
+@media screen and (--large-devices) {
+  .midnight {
+    .scene__couple {
+      left: 30%;
+    }
+
+    .midnight__stage {
+      --lamp: 74svh;
+      transform: translateX(-18vw);
+    }
+
+    .midnight__bouquet {
+      width: 41svh;
+    }
+
+    .midnight__phrase {
+      top: 34%;
+      left: 70%;
+      width: 40vw;
+      font-size: clamp(2.6rem, 4.4vw, 4.6rem);
+    }
+  }
+}

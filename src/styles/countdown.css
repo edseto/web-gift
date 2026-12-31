@@ -1,0 +1,60 @@
+.countdown {
+  min-height: max(100svh, 680px);
+  padding: 17svh 18px 0;
+  text-align: center;
+
+  .countdown__title {
+    font-size: clamp(1.55rem, 6.6vw, 2.2rem);
+    font-weight: 500;
+  }
+
+  .countdown__units {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(8px, 2.4vw, 24px);
+    max-width: 640px;
+    margin: 28px auto 26px;
+  }
+
+  .countdown__unit {
+    padding: 18px 2px 14px;
+    background: linear-gradient(160deg, rgb(92 62 148 / .5), rgb(32 24 78 / .55));
+    border: 1px solid rgb(214 180 255 / .32);
+    border-radius: 18px;
+    box-shadow: 0 0 24px rgb(170 110 220 / .22), inset 0 1px 0 rgb(255 255 255 / .12);
+
+    strong {
+      display: block;
+      color: var(--blush);
+      font-size: clamp(2.1rem, 9.5vw, 3.6rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      text-shadow: var(--glow);
+    }
+
+    span {
+      font-size: clamp(.8rem, 3.4vw, 1.05rem);
+    }
+  }
+
+  .countdown__text {
+    font-size: 1.125rem;
+  }
+
+  .scene__couple {
+    width: min(88vw, 42svh, 620px);
+  }
+}
+
+@media screen and (--large-devices) {
+  .countdown {
+    .scene__couple {
+      left: 30%;
+    }
+
+    .scene__city {
+      object-position: center bottom;
+    }
+  }
+}

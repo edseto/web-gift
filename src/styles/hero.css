@@ -1,0 +1,78 @@
+.hero {
+  min-height: max(100svh, 640px);
+  padding: calc(84px + 3svh) var(--gutter) 0;
+
+  .hero__title {
+    display: grid;
+    width: max-content;
+    color: var(--blush);
+    font-size: clamp(3.6rem, min(18vw, 10.5svh), 7.5rem);
+    line-height: .98;
+    text-shadow: var(--glow);
+    rotate: -4deg;
+
+    span:first-child {
+      padding-left: .3em;
+    }
+
+    .heart {
+      margin-left: -.18em;
+      width: .62em;
+      height: .6em;
+      stroke-width: 1.6;
+      vertical-align: .22em;
+      rotate: 10deg;
+      filter: drop-shadow(0 0 8px rgb(255 111 165 / .9));
+    }
+  }
+
+  .stroke {
+    margin: 2px 0 2.2svh 18%;
+    rotate: -4deg;
+  }
+
+  .hero__text {
+    max-width: 19.5rem;
+    margin-bottom: 2.6svh;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-shadow: 0 1px 12px #0d0b27;
+  }
+
+  .hero__surprise {
+    display: block;
+    min-height: 46px;
+    margin-top: 6px;
+    padding: 0 6px;
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-shadow: 0 1px 12px #0d0b27;
+  }
+
+  .scene__couple {
+    left: 56%;
+    width: min(88vw, 40svh, 640px);
+  }
+}
+
+@media screen and (--large-devices) {
+  .hero {
+    padding: 18svh 0 0 8vw;
+
+    .hero__text {
+      max-width: 23rem;
+      margin-bottom: 4svh;
+      font-size: 1.3rem;
+    }
+
+    .scene__couple {
+      left: 68%;
+      width: min(72svh, 48vw);
+    }
+
+    .scene__city {
+      object-position: center bottom;
+    }
+  }
+}

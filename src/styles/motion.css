@@ -1,0 +1,204 @@
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(26px); }
+}
+
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(60px) scale(.94); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes equalizer {
+  from { transform: scaleY(.2); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes year {
+  from { opacity: 0; transform: scale(.7); filter: blur(14px); }
+}
+
+@keyframes approach {
+  from { transform: scale(1.09); }
+}
+
+@keyframes veil {
+  0%, 100% { opacity: 0; }
+  40%, 60% { opacity: 1; }
+}
+
+@keyframes rewind {
+  from { rotate: 50deg; }
+  to { rotate: -50deg; }
+}
+
+@keyframes turn {
+  from { rotate: 0deg; }
+  to { rotate: -360deg; }
+}
+
+@keyframes dawn {
+  from { transform: translateY(70%); }
+}
+
+@keyframes write {
+  from { clip-path: inset(-30% 100% -30% -10%); }
+  to { clip-path: inset(-30% -20% -30% -10%); }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 230; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes bloom {
+  from { opacity: 0; transform: translateY(90px) scale(.86); filter: brightness(.25); }
+}
+
+@keyframes petal {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  8% { opacity: .9; }
+  85% { opacity: .7; }
+  100% { opacity: 0; transform: translate(70px, 105svh) rotate(520deg); }
+}
+
+.stroke path {
+  stroke-dasharray: 230;
+}
+
+.finale:not(.is-revealed) > *:not(.scene) {
+  visibility: hidden;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero {
+    .scene {
+      animation: appear 1.8s ease-out;
+    }
+
+    .hero__title span:first-child {
+      animation: write 1.1s .5s ease-in-out both;
+    }
+
+    .hero__title span:last-child {
+      animation: write 1.5s 1.3s ease-in-out both;
+    }
+
+    .stroke path {
+      animation: draw .9s 2.5s ease-out both;
+    }
+
+    .hero__text {
+      animation: rise 1s 2.3s var(--ease) both;
+    }
+
+    .button {
+      animation: rise 1s 2.7s var(--ease) both;
+    }
+  }
+
+  .note .note__text span {
+    animation: appear .5s calc(.9s + var(--index) * .17s) ease-out both;
+  }
+
+  .midnight .midnight__phrase {
+    animation: write 2.8s 5.4s ease-in-out both;
+  }
+
+  .midnight[data-scene='bouquet'] .midnight__next {
+    animation: appear 1.2s 8s both;
+  }
+
+  .midnight[data-scene='bouquet'] .scene__city {
+    animation: approach 14s ease-out both;
+  }
+
+  .petals i {
+    animation: petal 9s var(--delay) linear infinite;
+  }
+
+  .has-js [data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .9s, transform .9s var(--ease);
+
+    &.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .story .story__item:nth-child(n) {
+    transition-delay: .12s;
+  }
+
+  .finale.is-revealed {
+    .finale__title {
+      animation: write 2.2s .3s ease-in-out both;
+    }
+
+    .stroke path {
+      animation: draw 1s 2.2s ease-out both;
+    }
+
+    .finale__message > p, .button {
+      animation: rise 1.1s 2s var(--ease) both;
+    }
+
+    .finale__message > :nth-child(4) {
+      animation-delay: 2.8s;
+    }
+
+    .finale__message > :nth-child(5) {
+      animation-delay: 3.6s;
+    }
+
+    .finale__message > :nth-child(6) {
+      animation-delay: 4.2s;
+    }
+
+    .finale__message > .finale__signature {
+      animation-delay: 5s;
+    }
+
+    .finale__message > .button {
+      animation-delay: 5.6s;
+    }
+
+    .finale__bouquet::before {
+      animation: appear 3s 1s both;
+    }
+
+    .finale__bouquet img {
+      animation: bloom 2.6s 1s var(--ease) both;
+    }
+
+    .finale__tag {
+      animation: appear 1s 3.4s both;
+    }
+
+    &.is-celebrating .petals i {
+      animation-duration: 5s;
+    }
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .midnight .midnight__hint, .petals {
+    display: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
